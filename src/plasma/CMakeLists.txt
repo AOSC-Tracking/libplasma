@@ -86,6 +86,10 @@ ecm_generate_export_header(Plasma
     DEPRECATION_VERSIONS
 )
 
+if(HAVE_X11)
+    target_link_libraries(Plasma PRIVATE XCB::XCB)
+endif()
+
 target_link_libraries(Plasma
 PUBLIC
     Qt6::Gui
